@@ -1,43 +1,62 @@
-# markdown-style
+# Markdown style skill
 
-An agent skill for writing and reviewing Markdown files. It applies a
-condensed set of style rules under two governing ideas: Edward Tufte's
-subtraction and Jun'ichirō Tanizaki's restraint. It ships with a markdownlint
-configuration that enforces the mechanical rules.
-
-## What the skill covers
-
-*   Philosophy. Every mark must carry information, and what remains needs
-    quiet around it. Three tests make this operative: erasure, shadow, and
-    source.
-*   Rules. Document layout, line length, characters, headings, lists, code,
-    links, images, tables, callouts, HTML, and sentence order.
-*   Practice. Corpus consistency first, a light review posture, and a final
-    check before delivery.
-
-## Repository contents
-
-*   `markdown-style/SKILL.md` is the skill.
-*   `markdown-style/assets/markdownlint.json` is the linter configuration
-    the skill hands out.
-*   `.markdownlint.json` is the same configuration, applied to this
-    repository.
-*   `LICENSE` is the MIT license.
-
-## Install the skill
-
-If you use Claude Code, copy the `markdown-style` folder into
-`~/.claude/skills/` for personal use, or into `.claude/skills/` inside a
-project.
-
-```shell
-git clone <this repository's URL>
-cp -r markdown-style-skill/markdown-style ~/.claude/skills/
+```text
+┌▄──┐  ┌▄──┐┌▄───────┐┌▄────────┐┌▄─┐  ┌▄─┐┌▄───────┐ ┌▄───────┐┌▄─┐    ┌▄─┐┌▄──┐ ┌▄─┐
+│▓.▓└┐┌┘▓·▓││▓.┌──┐▓·││▓▓┌───┐·▓││▓.│  │▓·││▓·┌───┐·└┐│▓.┌──┐▓·││▓.│    │▓·││▓.▓└┐│▓·│
+│·▒┌┐└┘┌┐▒▒││·▒└──┘▒▒││·▒└───┘▒▒││·▒└──┘▒┌┘│.▒│   │▒▒││·▒│  │▒▒││·▒│┌──┐│▒▒││·▒│┐└┘▒▒│
+│░░│└──┘│░░││░░┌──┐░░││░░┌─┐░░┌─┘│░░┌──┐░░││░░│   │░░││░░│  │░░││░░└┘┌┐└┘░░││░░│└─┐░░│
+│══│    │══││══│  │══││══│ └┐═└─┐│══│  │══││══└───┘═┌┘│══└──┘══││══┌─┘└─┐══││══│  │══│
+└──┘    └──┘└──┘  └──┘└──┘  └───┘└──┘  └──┘└────────┘ └────────┘└──┘    └──┘└──┘  └──┘
+                 ┌▄────────┐┌▄───────┐┌▄─┐  ┌▄─┐┌▄─┐      ┌▄───────┐
+                 │·▓┌──────┘└──┐·▓┌──┘│▓.│  │▓·││▓▓│      │·▓┌─────┘
+                 │▒·└──────┐   │▒▒│   └┐▒└──┘▒┌┘│·▒│      │▒▒└──┐
+                 └──────┐░░│   │░░│    └─┐░░┌─┘ │░░│      ├░░┌──┘
+                 ┌▄─────┘══│   │══│      │══│   │══└─────┐├══└─────┐
+                 └─────────┘   └──┘      └──┘   └────────┘└────────┘
 ```
 
-Other agents that read the Agent Skills format can load the same folder.
+Write and review Markdown that reads **as cleanly in source as on the page**.
 
-## Use the linter configuration
+`markdown-style` is an agent skill. It gives the agent:
+
+*   A condensed rule set for layout, line length, headings, lists, code,
+    links, images, tables, callouts, and HTML.
+*   A governing philosophy from Edward Tufte and Jun'ichirō Tanizaki, with
+    three tests that make it operative: erasure, shadow, and source.
+*   A markdownlint configuration that enforces the mechanical rules.
+
+## Why this exists
+
+Markdown that renders acceptably can still be hard to read raw: bold on every
+line, tables holding prose, headings that name nothing, lists on three
+different indents. A style guide fixes that only if the author remembers it.
+This skill puts one rule set in front of the agent every time it touches a
+Markdown file, and ships a linter configuration so the mechanical part is
+checked, not recalled.
+
+## Installation
+
+```shell
+git clone https://github.com/1crowsnest1/markdown-skill.git
+cp -r markdown-skill/markdown-style ~/.claude/skills/
+```
+
+That installs the skill for personal use in Claude Code. For a single
+project, copy the folder into `.claude/skills/` inside the project. Other
+agents that read the Agent Skills format can load the same folder.
+
+## Usage
+
+Ask the agent to write, edit, or review a Markdown file. The skill loads when
+the task matches.
+
+```text
+Write a README for this repository.
+Review docs/setup.md against the style rules and fix what is wrong.
+Add the markdownlint config to this repo and lint the docs.
+```
+
+### Linter usage
 
 The linter's defaults reject the 4-space list grid this skill uses, so the
 configuration is required wherever markdownlint runs.
@@ -50,6 +69,33 @@ npx markdownlint-cli2 "**/*.md"
 
 The linter checks form only. Link text, table judgement, and the three tests
 stay with the author.
+
+### Repository layout
+
+```text
+markdown-skill/
+  README.md
+  LICENSE
+  markdown-style/
+    SKILL.md
+    assets/
+      markdownlint.json
+```
+
+## Linter rules
+
+Rule  | Setting       | Meaning
+----- | ------------- | -----------------------------------------------
+MD003 | `atx`         | Headings use `#`, never underlines
+MD004 | `asterisk`    | One bullet marker throughout
+MD007 | `indent: 4`   | Nested bullets sit on the 4-space grid
+MD009 | no breaks     | No trailing whitespace, including as a line break
+MD013 | `80`          | Prose wraps at 80; code, tables, headings exempt
+MD029 | `ordered`     | Lists carry real numbers
+MD030 | `3` and `2`   | Spaces after a bullet and after a number
+MD033 | `a` only      | No HTML except anchor targets
+MD046 | `fenced`      | No indented code blocks
+MD048 | off           | Tilde fences allowed for nested examples
 
 ## Status
 
@@ -76,8 +122,13 @@ Information*, and Jun'ichirō Tanizaki, *In Praise of Shadows*.
 
 [CC BY 3.0]: https://creativecommons.org/licenses/by/3.0/
 
+## Topics
+
+`markdown` · `agent-skills` · `claude` · `claude-code` · `style-guide` ·
+`markdownlint` · `technical-writing` · `documentation` · `tufte` ·
+`tanizaki`
+
 ## License
 
-This repository's own text and configuration are released under the MIT
-license. See `LICENSE`. The rules adapted from Google's guide carry the
+MIT – see [LICENSE](LICENSE). The rules adapted from Google's guide carry the
 attribution above.
