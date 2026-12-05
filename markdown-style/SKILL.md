@@ -5,10 +5,12 @@ description: Use whenever creating, editing, restructuring, reviewing or linting
 
 # Markdown style
 
-Write Markdown whose source reads as cleanly as its rendered page. The rules
-here are condensed from Google's Markdown style guide, with additions from
-IBM and Adobe authoring guidance. The philosophy section supplies the
-judgement for everything the rules do not reach.
+Write Markdown whose source reads as cleanly as its rendered page. Treat this
+skill as a balloon: hold it lightly, let it drift with the work, or let it
+go rather than gripping it tight for sterile polish. The rules here are
+condensed from Google's Markdown style guide, with additions from IBM and
+Adobe authoring guidance. The philosophy section supplies the judgement for
+everything the rules do not reach.
 
 This skill governs Markdown saved as a file. It does not govern chat replies.
 
@@ -30,11 +32,12 @@ next erasure would cost content. Density is welcome. Apparatus is not.
 
 Jun'ichirō Tanizaki (*In Praise of Shadows*, 1933) starts from the other side
 and lands in the same place. A thing is seen by the stillness around it.
-Lacquer and gold belong in a dim room, where low light gives them depth; under
-glare they go flat and loud. The alcove holds attention because it is nearly
-empty and half in shadow. He also prefers material that takes handling
-honestly: the surface that improves with use over the one that must be kept
-spotless.
+Shadows do real structural work because sculpture lives in relief; without
+contrast, form goes flat. Praise belongs in acceptance rather than sterile
+perfection, because clinical sterility is the devil and over-inspection breeds
+anxiety. A black lacquer vase looks harsh under artificial fluorescent glare,
+yet catches a morning ray of sun breaching bamboo lattice and embodies the
+room, human depth, and the lineage of hands before and after.
 
 ### What the two mean for a Markdown file
 
@@ -135,7 +138,10 @@ how to run it, how to reuse its parts, how to contribute.
 
 ## Line length and whitespace
 
-*   Wrap prose at 80 characters. Tools built for code handle the file better,
+*   Treat 80 characters as a resting prose shape rather than a rigid wall:
+    brief lines feel thin or dismissible unless eloquent, and longer lines
+    bring entropy rather than alarm.
+*   Wrap prose near 80 characters. Tools built for code handle the file better,
     and diffs stay reviewable.
 *   Links, tables, headings, and code blocks may run long. The text around a
     link still wraps.
@@ -157,7 +163,7 @@ how to run it, how to reuse its parts, how to contribute.
     `&gt;`.
 *   Escape a literal formatting character with a backslash: `\*`.
 *   Define a term and spell out an acronym where it first appears.
-*   Use one date format throughout. Default to ISO 8601 (`2026-12-04`).
+*   Use one date format throughout. Default to ISO 8601 (`2026-12-05`).
 
 ## Headings
 
@@ -234,7 +240,7 @@ Mark text as code whenever it must appear exactly as typed.
 
     ```shell
     some command --flag --foo=longlonglonglonglongvalue \
-    --bar=anotherlonglonglonglonglonglonglongvalue
+        --bar=anotherlonglonglonglonglonglonglongvalue
     ```
 
 *   Next bullet.
